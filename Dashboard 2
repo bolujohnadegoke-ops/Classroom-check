@@ -1,0 +1,62 @@
+
+const welcome = document.getElementById("welcome");
+const accountRole = document.getElementById("accountRole");
+const lecturerPanel = document.getElementById("lecturerPanel");
+const studentPanel = document.getElementById("studentPanel");
+const logoutBtn = document.getElementById("logoutBtn");
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+async function loadDashboard() {
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !authData.user) {
+      window.location.href = "index.html";
+      return;
+    }
+
+    const { data: profile, error } = await supabaseClient
+      .from("cc_profiles")
+      .select("full_name, role, student_number")
+      .eq("user_id", authData.user.id)
+      .single();
+
+    if (error || !profile) {
+      throw new Error("Your account profile could not be loaded.");
+    }
+
+    welcome.textContent = `Welcome, ${profile.full_name}!`;
+
+    if (profile.role === "lecturer") {
+      accountRole.textContent = "Lecturer account";
+      lecturerPanel.hidden = false;
+      studentPanel.hidden = true;
+    } else {
+      accountRole.textContent = "Student account";
+      studentPanel.hidden = false;
+      lecturerPanel.hidden = true;
+    }
+
+  } catch (error) {
+    accountRole.textContent = error.message;
+  }
+}
+
+logoutBtn.addEventListener("click", async () => {
+  logoutBtn.disabled = true;
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    logoutBtn.disabled = false;
+    accountRole.textContent = error.message;
+    return;
+  }
+
+  window.location.href = "index.html";
+});
+
+loadDashboard();
