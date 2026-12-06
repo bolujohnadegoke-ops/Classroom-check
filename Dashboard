@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142d4e">
+  <title>Dashboard | ClassCheck</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">✓</span>
+      ClassCheck
+    </a>
+    <button class="tab" id="logoutBtn" type="button">Log out</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">YOUR CLASSCHECK ACCOUNT</span>
+      <h1 id="welcome">Welcome!</h1>
+      <p id="accountRole">Loading your dashboard...</p>
+    </section>
+
+    <section class="auth-card" id="lecturerPanel" hidden>
+      <h2>Lecturer Dashboard</h2>
+      <p class="muted">Manage your classrooms and attendance sessions.</p>
+      <div class="features">
+        <article>
+          <span>🏫</span>
+          <h3>Classrooms</h3>
+          <p>Set up your classroom location and attendance radius.</p>
+        </article>
+        <article>
+          <span>📱</span>
+          <h3>QR Attendance</h3>
+          <p>Start sessions and display rotating QR codes.</p>
+        </article>
+        <article>
+          <span>📊</span>
+          <h3>Reports</h3>
+          <p>Review student attendance records.</p>
+        </article>
+      </div>
+      <p class="message" id="lecturerMessage"></p>
+    </section>
+
+    <section class="auth-card" id="studentPanel" hidden>
+      <h2>Student Dashboard</h2>
+      <p class="muted">Your attendance activities will appear here.</p>
+      <div class="features">
+        <article>
+          <span>📍</span>
+          <h3>Location Check</h3>
+          <p>Verify your location when checking in.</p>
+        </article>
+        <article>
+          <span>📷</span>
+          <h3>Scan QR Code</h3>
+          <p>Scan your lecturer's active attendance code.</p>
+        </article>
+        <article>
+          <span>📋</span>
+          <h3>My Attendance</h3>
+          <p>Review your attendance history.</p>
+        </article>
+      </div>
+      <p class="message" id="studentMessage"></p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> ClassCheck</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
