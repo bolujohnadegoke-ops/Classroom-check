@@ -1,0 +1,120 @@
+
+const authForm = document.getElementById("authForm");
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+const nameField = document.getElementById("nameField");
+const studentNumberField = document.getElementById("studentNumberField");
+const roleField = document.getElementById("roleField");
+const fullName = document.getElementById("fullName");
+const studentNumber = document.getElementById("studentNumber");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+
+let isRegistering = false;
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.style.color = success ? "#16865f" : "#c0392b";
+}
+
+function setMode(registering) {
+  isRegistering = registering;
+
+  loginTab.classList.toggle("active", !registering);
+  registerTab.classList.toggle("active", registering);
+
+  nameField.classList.toggle("hidden", !registering);
+  studentNumberField.classList.toggle("hidden", !registering);
+  roleField.classList.toggle("hidden", !registering);
+
+  fullName.required = registering;
+  studentNumber.required = false;
+
+  submitBtn.textContent = registering
+    ? "Create student account"
+    : "Sign in";
+
+  showMessage("");
+}
+
+loginTab.addEventListener("click", () => setMode(false));
+registerTab.addEventListener("click", () => setMode(true));
+
+authForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Please wait...";
+  showMessage("");
+
+  try {
+    if (isRegistering) {
+      const name = fullName.value.trim();
+      const number = studentNumber.value.trim();
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: email.value.trim(),
+        password: password.value,
+        options: {
+          data: {
+            full_name: name,
+            student_number: number || null
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      showMessage(
+        data.session
+          ? "Registration successful. You can now sign in."
+          : "Registration received. Check your email to confirm your account.",
+        true
+      );
+
+      authForm.reset();
+      setMode(false);
+
+    } else {
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email: email.value.trim(),
+          password: password.value
+        });
+
+      if (error) throw error;
+
+      const { data: profile, error: profileError } =
+        await supabaseClient
+          .from("cc_profiles")
+          .select("full_name, role")
+          .eq("user_id", data.user.id)
+          .single();
+
+      if (profileError) {
+        await supabaseClient.auth.signOut();
+        throw new Error("Your profile could not be loaded. Please contact the administrator.");
+      }
+
+      showMessage(
+        `Welcome, ${profile.full_name}! Your ${profile.role} account is signed in.`,
+        true
+      );
+
+      // We'll connect the dashboards in the next development step.
+    }
+
+  } catch (error) {
+    showMessage(error.message || "Something went wrong.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = isRegistering
+      ? "Create student account"
+      : "Sign in";
+  }
+});
