@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="ClassCheck - Smart GPS and QR code attendance management.">
+  <title>ClassCheck | Smart Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">✓</span>
+      ClassCheck
+    </a>
+    <span class="tagline">Smart Attendance System</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">SMARTER CLASSROOMS START HERE</span>
+      <h1>Attendance made <span>simple.</span></h1>
+      <p>Secure classroom attendance using GPS verification and rotating QR codes.</p>
+    </section>
+
+    <section class="auth-card">
+      <h2>Welcome to ClassCheck</h2>
+      <p class="muted">Sign in to access your account.</p>
+
+      <div class="tabs">
+        <button class="tab active" id="loginTab" type="button">Login</button>
+        <button class="tab" id="registerTab" type="button">Register</button>
+      </div>
+
+      <form id="authForm">
+        <div id="nameField" class="hidden">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" placeholder="Enter your full name">
+        </div>
+
+        <div id="studentNumberField" class="hidden">
+          <label for="studentNumber">Student number</label>
+          <input id="studentNumber" type="text" placeholder="Enter student number">
+        </div>
+
+        <div id="roleField" class="hidden">
+          <label for="role">Account type</label>
+          <select id="role">
+            <option value="student">Student</option>
+          </select>
+          <small>Lecturer accounts require authorization.</small>
+        </div>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter password" required minlength="6">
+
+        <button class="primary-btn" id="submitBtn" type="submit">
+          Sign in
+        </button>
+        <p id="message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="features">
+      <article>
+        <span>📍</span>
+        <h3>GPS Verification</h3>
+        <p>Verify that students are within the classroom boundary.</p>
+      </article>
+      <article>
+        <span>📱</span>
+        <h3>Rotating QR Codes</h3>
+        <p>Short-lived QR tokens help prevent shared attendance codes.</p>
+      </article>
+      <article>
+        <span>📊</span>
+        <h3>Attendance Reports</h3>
+        <p>Keep classroom attendance records organized.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> ClassCheck. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
